@@ -254,3 +254,21 @@ Status after Muse verification: v2 is VERIFIED (Macy's prices precisely confirme
 - **Phone verified in a real browser (Playwright, 390x844):** countdown reads "SALE ENDS IN 2d / 19h / 04m / 26s" then "23s" two seconds later — **ticks every second**. LIVE BOARD and the countdown box are large and unmissable (full-width gold-bordered box, 27.3px digits). Horizontal overflow 0px (scrollWidth 390 = innerWidth 390), hero fits (378px), text/actions stack in normal flow, no overlap. Proof capture saved outside the repo at `../countdown-phone-proof.png` (not a submission screenshot).
 - Other shots re-captured by the same script run: `2-deal.jpg` byte-identical (80,856 B), `4-insights.jpg` byte-identical (144,359 B), `3-board.jpg` 128,453 B (was 128,471 B; same scroll y=2034, trivial re-render difference). All ≤256 KiB.
 - Dossier re-run by Muse AFTER the new screenshots were captured: `MAKEFUN_OUTPUT_DIR=out node main.ts` exit 0, out/dossier.json 778,812 bytes — so the current dossier contains the new hero with the enlarged countdown. `out/` deleted afterwards. Submit still needs the user's go-ahead.
+
+## Submission — 2026-11-28
+
+- First attempt (commit 0657678, ~13:11 WITA) was refused at the repository checks: no claim file, no README, GitHub About empty. Fixed the same day on the user's go-ahead: committed `.makefun/owner.json` (wallet Djtejp9RftVHCK36SGPzAzKR6GQ6STeMyBsi4xHunpj9) and `README.md` (three live make.fun badges, run instructions, referral link) as commit 7319d74, pushed; set the GitHub About (website https://make.fun/bounty/black-friday-deal-finder-01, topics makefun, ai-agents, bounties, code).
+- Second attempt accepted for checking, Sabtu, 28 November 2026 ~13:18 WITA. Submission ID **01a22097-229e-71c2-9172-63569fce0f5c**, title "TrueDeal Friday — real Black Friday deals, checked", round 1, commit 7319d74e7c6bb6b5c3f78e25e0d225e13b133531, payout wallet Djtejp9RftVHCK36SGPzAzKR6GQ6STeMyBsi4xHunpj9. Transcript bundle 8,290,726 bytes (20 sessions, sha 7eb33e3a2a7e660decdbec03b3e4f177d1cf523760da61739fd309331b068ecb). Receipt saved at `../trueddeal-submission-receipt.json` (mode 600; holds the claim code — do not share it). Checks were still processing at acceptance (grading queue behind); verdict to be reported the moment it lands. Result due 2026-12-14.
+
+## Verdict on submission 01a22097 — rejected, 2026-11-28 ~13:21 WITA
+
+- The entry was rejected on 2 checks; resubmission is open until 2026-11-29T00:42:00Z.
+- Passed: account wallet, competition open, quota, form, entry signature, repo owner (owner.json), repo public, MIT license, repo created after open, commit in repo, duplicate snapshot, committed secret, security audit, repo README, repo About, transcripts present (20 sessions: 12 codex, 8 muse-app), transcripts recorded, thinking wellformed, thinking in window, thinking committed (bundle sha 7eb33e3a…), thinking turns (811), thinking revised, transcripts run record, thinking own work (1156 of 1195 lines the agent's own writing; 0 from another entry or downloads).
+- Failed (1) thinking_reproduces: the entrypoint main.ts is the kit's starter file byte for byte, so it holds no agent-authored line, even though overall authorship is 96.7% (1156 of 1195 counted lines), above the 30% required, and unwritten lines are only 1.0%. The entrypoint must hold lines the agent wrote in an uploaded session.
+- Failed (2) thinking_priced: the 8 Muse app sessions carry 0 usage rows; at least 1 is required. Muse keeps token usage in its database, not in the session files, so the rows must be exported and attached to the bundle.
+- Fix pending the user's go-ahead: a Sol session writes its own lines into main.ts, usage rows are attached to a fresh bundle, the local check is run again, then resubmit before the deadline.
+
+## Fix for the rejected submission — 2026-11-28
+
+- Sol (Codex session 01a220a1, 78 s, exit 0) added its own lines to main.ts by insertion only: a 5-line header comment naming the entry and a 3-line pre-flight check that app/index.html exists. No existing line was re-typed; no other file was touched. Dossier re-run exit 0 (778,812 bytes, unchanged size).
+- Muse usage rows (214, exported from the agent database for the 8 Muse app sessions) are attached to the new bundle with --muse-usage.

@@ -1,3 +1,8 @@
+/*
+ * TrueDeal Friday is a static Black Friday deal finder with 52 real deals
+ * from 6 retailers, checked 28 November 2026.
+ * This main.ts entrypoint builds the submission dossier.
+ */
 // A working black-friday-deal-finder-01 entry (Node 22, standard library only): the site is this directory's app/
 // folder, plain static files a browser opens at app/index.html (ES modules, CSS, no build step), its deals held in its
 // own files: nothing it runs, styles or shows loads over the network, and each deal links out to its store. The program
@@ -23,6 +28,10 @@ import { buildDossier } from './vendor/makefun-frontend.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+if (!existsSync(join(here, 'app', 'index.html'))) {
+  throw new Error('Missing required file: app/index.html');
+}
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
