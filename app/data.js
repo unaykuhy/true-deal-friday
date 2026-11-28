@@ -1,17 +1,20 @@
 // Prices were read from retailer deal and product pages on November 28, 2026.
 // "was" is the regular price displayed by the retailer at the check time.
-const walmartSource = "https://www.walmart.com/shop/deals/black-friday";
 const checkedAt = {
   Target: "2026-11-28T01:45:00Z",
   "Home Depot": "2026-11-28T01:46:00Z",
   "Best Buy": "2026-11-28T01:46:00Z",
-  Walmart: "2026-11-28T01:40:00Z"
+  Walmart: "2026-11-28T01:40:00Z",
+  "Macy's": "2026-11-28T03:16:00Z",
+  Wayfair: "2026-11-28T03:18:00Z"
 };
 const sourceNames = {
   Target: "Target product page · Black Friday listing",
   "Home Depot": "Home Depot product page · Black Friday",
   "Best Buy": "Best Buy product page · Black Friday",
-  Walmart: "Walmart Black Friday deals page"
+  Walmart: "Walmart product page · Black Friday",
+  "Macy's": "Macy's product page · Black Friday",
+  Wayfair: "Wayfair product page · Black Friday"
 };
 const entries = [
   ["target-holiday-pajama-pants", "Women's Holiday Plaid Microfleece Matching Family Pajama Pants", "Target", "Fashion", 5, 10, "https://www.target.com/p/women-s-holiday-plaid-fleece-matching-family-pajama-pants-wondershop-green/-/A-1010889356"],
@@ -44,7 +47,28 @@ const entries = [
   ["walmart-airtag-2", "Apple AirTag (2nd Generation) — 1 Pack", "Walmart", "Accessories", 18, 29, "https://www.walmart.com/ip/Apple-AirTag-2nd-Generation-1-Pack-Item-Tracker-for-Keys-Wallet-More-Precision-Finding-up-to-1-5-Range-One-Tap-iPhone-iPad-Setup/19390102536"],
   ["walmart-canon-pixma-ts3722", "Canon PIXMA TS3722 Wireless All-in-One Printer", "Walmart", "Printers", 29, 53, "https://www.walmart.com/ip/PIXMA-TS3722-Wireless-All-In-One-Printer/5126097483"],
   ["walmart-instax-mini-se", "Fujifilm Instax Mini SE Instant Camera with 10-Pack Film", "Walmart", "Cameras", 45, 78.44, "https://www.walmart.com/ip/Fujifilm-instax-Mini-SE-Instant-Camera-with-Bonus-10-pack-Mini-Film-Pink/5186481487"],
-  ["walmart-meta-quest-3s-golf-bundle", "Meta Quest 3S 128GB VR Headset — GOLF+ Bundle", "Walmart", "Gaming", 297, 349.99, "https://www.walmart.com/ip/Meta-Quest-3S-128GB-VR-Headset-Level-Double-Storage-2X-Graphical-Processing-Power-Virtual-Reality-Without-Wires-Access-40-Games-3-Month-Trial-Meta-Ho/17134772732"]
+  ["walmart-meta-quest-3s-golf-bundle", "Meta Quest 3S 128GB VR Headset — GOLF+ Bundle", "Walmart", "Gaming", 297, 349.99, "https://www.walmart.com/ip/Meta-Quest-3S-128GB-VR-Headset-Level-Double-Storage-2X-Graphical-Processing-Power-Virtual-Reality-Without-Wires-Access-40-Games-3-Month-Trial-Meta-Ho/17134772732"],
+  ["target-pura-mini-diffuser", "Pura Home Mini Smart Fragrance Diffuser", "Target", "Smart home", 24.49, 34.99, "https://www.target.com/p/pura-mini-fragrance-diffuser/-/A-94616025"],
+  ["target-hero-mighty-patch", "Hero Cosmetics Mighty Patch Sugar Plum Holiday Patches — 24ct", "Target", "Beauty", 6.59, 10.99, "https://www.target.com/p/hero-cosmetics-mpo-sugar-plum-acne-prone-blemish-and-acne-treatments-24ct/-/A-1010095069"],
+  ["target-roku-streaming-stick", "Roku Streaming Stick 2025 HD with Voice Remote", "Target", "Streaming", 19.99, 39.99, "https://www.target.com/p/roku-streaming-stick-2025-hd-roku-streaming-device-with-voice-remote-free-and-live-tv-access/-/A-94570936"],
+  ["target-crayola-kpop-marker-kit", "Crayola KPop Demon Hunters Marker Airbrush Activity Kit", "Target", "Arts & crafts", 17.99, 29.99, "https://www.target.com/p/crayola-kpop-demon-hunters-marker-air-brush-activity-kit/-/A-95257848"],
+  ["walmart-hisense-65-h5r1", "Hisense 65-in H5R1 4K UHD Smart Roku TV", "Walmart", "TVs", 228, 398, "https://www.walmart.com/ip/Hisense-65-Class-H5R1-Series-4K-UHD-HDR-Smart-Roku-TV-65H5R1-2026-Model-Full-Array-LED-Dolby-Vision-AI-4K-Upscaler-Game-Mode-Plus-DTS-Virtual-X-Noise/20206324665"],
+  ["walmart-contixo-kids-tablet", "Contixo Kids Tablet 2026, 32GB, 7-in with Parental Controls", "Walmart", "Tablets", 44.99, 57.99, "https://www.walmart.com/ip/Contixo-Kids-Tablets-2026-Android-Tablet-for-Kids-with-Parental-Controls-32GB-Storage-7-Blue/286682532"],
+  ["walmart-vizio-85-qled", "VIZIO 85-in Quantum 4K QLED HDR TV (2026)", "Walmart", "TVs", 498, 698, "https://www.walmart.com/ip/VIZIO-85-Class-Quantum-4K-QLED-HDR-Limited-Edition-Smart-TV-NEW-2026-VQD85X-10/20270718496"],
+  ["walmart-vivitar-popsnap-camera", "Vivitar Popsnap Compact Digital Camera, 16X Zoom", "Walmart", "Cameras", 18, 29.98, "https://www.walmart.com/ip/Vivitar-Popsnap-Compact-Digital-Camera-Pink-16X-Zoom-1080p-Built-in-Flash-Micro-SD-Slim-Lightweight-Pocket-Design/5352547354"],
+  ["macys-ninja-nutriblender", "Ninja Nutri-Blender Pro 1100W with Auto-iQ BN401", "Macy's", "Kitchen", 69.99, 109.99, "https://www.macys.com/shop/product/ninja-nutri-blender-pro-1100-peak-watt-with-auto-iq-bn401?ID=12419448"],
+  ["macys-clinique-lipstick-set", "Clinique 4-Piece Lipstick Gift Set", "Macy's", "Beauty", 20, 40, "https://www.macys.com/shop/product/clinique-4-piece-lipstick-gift-set?ID=27560726"],
+  ["macys-cuisinart-knife-set", "Cuisinart Advantage 10-Piece Ceramic-Coated Knife Set", "Macy's", "Kitchen", 13.99, 50, "https://www.macys.com/shop/product/cuisinart-advantage-10-piece-ceramic-coated-color-knife-set?ID=26449656"],
+  ["macys-cellar-cookware-set", "The Cellar Stainless-Steel 11-Piece Cookware Set", "Macy's", "Kitchen", 149.99, 500, "https://www.macys.com/shop/product/the-cellar-stainless-steel-11-piece-cookware-set-macys-exclusive?ID=26770100"],
+  ["hd-ellery-dining-chair-set", "Ellery Black Wood Dining Chair Set of 2", "Home Depot", "Furniture", 245, 349, "https://www.homedepot.com/p/Home-Decorators-Collection-Ellery-Black-Wood-Dining-Chair-with-Synthetic-Rattan-Seat-Set-of-2-AH-HDC-CH01/334208182"],
+  ["hd-xramfy-arched-mirror", "XRAMFY 24-in Arched Black Framed Wall Mirror", "Home Depot", "Home decor", 39, 78, "https://www.homedepot.com/p/XRAMFY-24-in-W-x-36-in-H-Arched-Black-Aluminum-Alloy-Framed-Wall-Mirror-BACSC2436-BLACK/323411341"],
+  ["hd-ring-4k-pro-doorbell", "Ring Wired Doorbell 4K Pro Security Camera", "Home Depot", "Smart home", 149.99, 249.99, "https://www.homedepot.com/p/Ring-Wired-Doorbell-4K-Pro-Retinal-4K-10x-Enhanced-Zoom-Night-Vision-for-Full-Color-in-the-Near-Dark-B0F151GFYR/337615266"],
+  ["hd-summit-twinkling-tree", "Home Accents Holiday 7.5-ft Summit Twinkling Pine Tree", "Home Depot", "Holiday decor", 99, 199, "https://www.homedepot.com/p/Home-Accents-Holiday-7-5-ft-Summit-Twinkling-Pine-LED-Pre-Lit-Tree-T12-26HD76002/340096199"],
+  ["hd-govee-permanent-string-lights", "Govee RGBICW Permanent 100-ft Outdoor String Lights", "Home Depot", "Outdoor lighting", 179, 279, "https://www.homedepot.com/p/Govee-RGBICW-Permanent-72-bulbs-100-ft-White-Outdoor-Plug-In-Integrated-LED-Puck-String-Light-H805AA01/341892324"],
+  ["wayfair-amdan-dining-chairs", "Amdan Tufted Velvet Modern Dining Chair Set of 2", "Wayfair", "Furniture", 144.99, 239.99, "https://www.wayfair.com/furniture/pdp/red-barrel-studio-amdan-tufted-velvet-modern-dining-chair-w003487022.html?piid=597636558"],
+  ["wayfair-riggle-kitchen-island", "Riggle 47.4-in Kitchen Island with Open Shelves", "Wayfair", "Kitchen", 96.99, 159.99, "https://www.wayfair.com/furniture/pdp/trent-austin-design-riggle-474-w-kitchen-island-with-open-shelves-w003557424.html?piid=1830217848"],
+  ["wayfair-lysiane-sideboard", "Lysiane 71-in Four-Door Sideboard", "Wayfair", "Storage", 279.99, 599.99, "https://www.wayfair.com/furniture/pdp/latitude-run-lysiane-71-4-door-sideboard-w100008036.html?piid=1592650144"],
+  ["wayfair-scottsmoor-dining-set", "Scottsmoor Modern High-Gloss 4-Seater Dining Set", "Wayfair", "Furniture", 900, 2039.95, "https://www.wayfair.com/furniture/pdp/east-urban-home-scottsmoor-modern-high-gloss-halo-4-seater-dining-table-set-with-luxury-faux-leather-dining-chairs-w007082413.html?piid=1779771621"]
 ];
 export const deals = entries.map(function (row) {
   const id = row[0], title = row[1], store = row[2], category = row[3], price = row[4], was = row[5], url = row[6];
@@ -58,6 +82,6 @@ export const deals = entries.map(function (row) {
     url: url,
     checked: checkedAt[store],
     source: sourceNames[store],
-    sourceUrl: store === "Walmart" ? walmartSource : url
+    sourceUrl: url
   };
 });
